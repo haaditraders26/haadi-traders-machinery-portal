@@ -1,0 +1,504 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Haadi Traders — Machinery Division | Heavy Machinery for Sale in Pakistan</title>
+<meta name="description" content="Haadi Traders Machinery Division, B-17 Multi Garden Islamabad. Heavy machinery sale and purchase — excavators, wheel loaders, bulldozers, dump trucks, cranes, road rollers. WhatsApp +92 330 2517177.">
+<style>
+:root{--ink:#0b1220;--blue:#1d6fe0;--yellow:#ffc400;--bg:#f4f6fa;--card:#fff;--muted:#5b6b82;--line:#e2e8f2;--green:#1faa55;--red:#c0392b}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;background:var(--bg);color:var(--ink)}
+a{color:inherit;text-decoration:none}
+button{font-family:inherit}
+header{background:var(--ink);color:#fff;padding:18px 16px 22px}
+.wrap{max-width:1080px;margin:0 auto}
+.brand{display:flex;align-items:center;gap:12px}
+.logo{width:52px;height:52px;border-radius:12px;background:var(--blue);display:flex;align-items:center;justify-content:center;font-weight:800;font-size:22px;flex:none}
+.brand h1{font-size:22px;letter-spacing:.5px}.brand h1 span{color:var(--yellow)}
+.brand p{font-size:13px;color:#b9c6da;margin-top:2px}
+.urdu{font-size:14px;color:#dbe6f5;margin-top:10px}
+.head-actions{margin-top:14px;display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:11px 18px;border-radius:10px;font-weight:700;font-size:15px;border:0;cursor:pointer;background:#e8eef7;color:var(--ink)}
+.btn-wa{background:var(--green);color:#fff}.btn-call{background:#fff;color:var(--ink)}
+.btn-blue{background:var(--blue);color:#fff}.btn-yellow{background:var(--yellow);color:#111}
+.btn-red{background:var(--red);color:#fff}.btn-sm{padding:7px 12px;font-size:13px;border-radius:8px}
+.btn-ghost{background:transparent;color:#dbe6f5;border:1px solid #3a4a63}
+.notice{background:#fff8e1;border:1px solid #f2d57e;color:#6b5600;border-radius:10px;padding:12px 14px;font-size:14px;margin:16px auto 0;max-width:1080px}
+main{padding:18px 16px 40px}
+.controls{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:16px}
+.controls input,.controls select{padding:12px 14px;border:1px solid var(--line);border-radius:10px;font-size:15px;background:#fff;flex:1;min-width:140px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:16px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden;display:flex;flex-direction:column;cursor:pointer}
+.thumb{height:190px;background:linear-gradient(135deg,#12325e,#1d6fe0);color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;position:relative;text-align:center;padding:12px}
+.thumb img,.thumb video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.thumb .type{font-size:24px;font-weight:800}.thumb .model{font-size:15px;color:#cfe2fb}
+.badge{position:absolute;top:10px;left:10px;background:var(--yellow);color:#111;font-size:12px;font-weight:800;padding:4px 9px;border-radius:999px;z-index:2}
+.status{position:absolute;top:10px;right:10px;font-size:12px;font-weight:800;padding:4px 9px;border-radius:999px;color:#fff;background:var(--green);z-index:2}
+.status.reserved{background:#e08a00}.status.sold{background:var(--red)}.status.draft{background:#666}
+.body{padding:14px;display:flex;flex-direction:column;gap:8px;flex:1}
+.body h2{font-size:17px}.meta{font-size:14px;color:var(--muted);line-height:1.5}
+.price{font-size:19px;font-weight:800;color:var(--blue)}.code{font-size:13px;color:var(--muted)}
+.card .btn{margin-top:auto}
+footer{background:var(--ink);color:#b9c6da;padding:26px 16px;font-size:14px;line-height:1.7}
+footer b{color:#fff}
+.empty{grid-column:1/-1;text-align:center;color:var(--muted);padding:40px 0;font-size:16px}
+.modal{position:fixed;inset:0;background:rgba(5,10,20,.65);display:none;align-items:flex-start;justify-content:center;overflow-y:auto;padding:18px 12px;z-index:50}
+.modal.open{display:flex}
+.sheet{background:#fff;border-radius:16px;max-width:760px;width:100%;padding:20px;position:relative}
+.sheet h2{font-size:22px;margin-bottom:6px}
+.close{position:absolute;top:12px;right:12px;background:#eef2f8;border:0;width:36px;height:36px;border-radius:50%;font-size:18px;cursor:pointer}
+.gallery{display:flex;flex-direction:column;gap:10px;margin:14px 0}
+.gallery img,.gallery video{width:100%;max-height:420px;object-fit:contain;background:#0b1220;border-radius:12px}
+.facts{display:grid;grid-template-columns:1fr 1fr;gap:8px 18px;font-size:15px;margin:14px 0}
+.facts div b{color:var(--muted);font-weight:600}
+form .row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+form label{display:block;font-size:13px;font-weight:700;color:var(--muted);margin:10px 0 4px}
+form input,form select,form textarea{width:100%;padding:11px 12px;border:1px solid var(--line);border-radius:9px;font-size:15px;background:#fff}
+form textarea{min-height:80px}
+.check{display:flex;align-items:center;gap:8px;font-size:14px;margin-top:12px}
+.check input{width:auto}
+.error{background:#fdecea;border:1px solid #f5c6c0;color:#8c2b20;border-radius:9px;padding:10px 12px;font-size:14px;margin-top:12px;display:none}
+.ok{background:#e8f7ee;border:1px solid #b7e4c7;color:#146c2e;border-radius:9px;padding:10px 12px;font-size:14px;margin-top:12px;display:none}
+.toolbar{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:16px;align-items:center}
+.media-list{display:flex;flex-wrap:wrap;gap:10px;margin-top:10px}
+.media-item{width:130px;border:1px solid var(--line);border-radius:10px;overflow:hidden}
+.media-item img,.media-item video{width:100%;height:85px;object-fit:cover;display:block;background:#0b1220}
+.media-item .ops{display:flex;gap:4px;padding:6px}
+/* Mobile-first: cheap Android phones, slow connections, big tap targets */
+body{font-size:16px;line-height:1.45}
+.btn{min-height:48px}
+.controls input,.controls select{font-size:16px;min-height:48px}
+.chips{display:flex;gap:8px;overflow-x:auto;padding:2px 2px 10px;-webkit-overflow-scrolling:touch;scrollbar-width:none}
+.chips::-webkit-scrollbar{display:none}
+.chip{flex:none;padding:11px 18px;border-radius:999px;border:2px solid var(--line);background:#fff;font-size:15px;font-weight:700;cursor:pointer;min-height:46px}
+.chip.active{background:var(--ink);color:#fff;border-color:var(--ink)}
+.bottom-bar{display:none}
+@media(max-width:720px){
+  form .row,.facts{grid-template-columns:1fr}
+  body{padding-bottom:72px}
+  header{padding:14px 14px 18px}
+  .brand h1{font-size:20px}
+  .logo{width:46px;height:46px;font-size:19px}
+  main{padding:14px 12px 32px}
+  .grid{grid-template-columns:1fr;gap:14px}
+  .thumb{height:210px}
+  .body h2{font-size:18px}
+  .price{font-size:21px}
+  .controls select{flex:1 1 42%}
+  .controls input{flex:1 1 100%}
+  .head-actions .btn{flex:1 1 42%}
+  .gallery{flex-direction:row;overflow-x:auto;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch}
+  .gallery img,.gallery video{flex:0 0 92%;scroll-snap-align:center;max-height:300px}
+  .sheet{padding:16px 14px;border-radius:14px}
+  .bottom-bar{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:60;background:#fff;border-top:1px solid var(--line);padding:8px 10px calc(8px + env(safe-area-inset-bottom));gap:10px;box-shadow:0 -4px 16px rgba(11,18,32,.12)}
+  .bottom-bar a{flex:1;min-height:52px;font-size:16px}
+}
+@media(min-width:721px){.grid{grid-template-columns:repeat(auto-fill,minmax(300px,1fr))}}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <div class="brand">
+      <div class="logo">HT</div>
+      <div>
+        <h1>HAADI <span>TRADERS</span></h1>
+        <p>Machinery Division — Heavy Machinery Sale &amp; Purchase</p>
+      </div>
+    </div>
+    <p class="urdu" dir="rtl" lang="ur">مشینری کی خرید و فروخت — بی-17، اسلام آباد</p>
+    <div class="head-actions">
+      <a class="btn btn-wa" href="https://wa.me/923302517177?text=Assalamualaikum%2C%20I%20want%20to%20enquire%20about%20a%20machine%20from%20Haadi%20Traders%20Machinery%20Division." target="_blank" rel="noopener">WhatsApp Enquiry</a>
+      <a class="btn btn-call" href="tel:+923302517177">Call +92 330 2517177</a>
+      <a class="btn btn-yellow" href="https://wa.me/923302517177?text=Assalamualaikum%2C%20I%20want%20to%20sell%20my%20machine%20through%20Haadi%20Traders." target="_blank" rel="noopener">Sell Your Machine</a>
+      <span style="flex:1"></span>
+      <span id="userArea"></span>
+    </div>
+  </div>
+</header>
+
+<div style="padding:0 16px"><div class="notice" id="sampleNotice" style="display:none"><b>Note:</b> Listings marked <b>SAMPLE · نمونہ</b> are demo listings for review only — not real machines for sale. Real machinery with photos and videos will be added soon.</div></div>
+
+<main class="wrap">
+  <div class="toolbar" id="adminToolbar" style="display:none">
+    <button class="btn btn-blue" onclick="openMachineForm()">+ Add Machine</button>
+    <button class="btn" onclick="removeSamples()">Remove all samples</button>
+    <button class="btn" onclick="openModal('passwordModal')">Change my password</button>
+    <button class="btn" id="resetBtn" style="display:none" onclick="openModal('resetModal')">Reset Haad's password (admin)</button>
+  </div>
+  <div class="chips" id="chips"></div>
+  <div class="controls">
+    <input id="q" type="search" placeholder="Search machine, brand, model… تلاش کریں">
+    <select id="cat" style="display:none"><option value="">All types</option></select>
+    <select id="brand"><option value="">All brands</option></select>
+    <select id="st">
+      <option value="">All status</option>
+      <option value="available">Available · دستیاب</option>
+      <option value="reserved">Reserved</option>
+      <option value="sold">Sold</option>
+    </select>
+    <select id="price">
+      <option value="">Any price</option>
+      <option value="0-10000000">Under Rs 1 crore</option>
+      <option value="10000000-20000000">Rs 1–2 crore</option>
+      <option value="20000000-999999999">Over Rs 2 crore</option>
+    </select>
+  </div>
+  <div class="grid" id="grid"></div>
+</main>
+
+<footer>
+  <div class="wrap">
+    <b>Haadi Traders — Machinery Division</b><br>
+    Flat No 4, First Floor, Al Jabbar Plaza, B Block, Street 57, Mini Commercial, B-17 Multi Garden, Islamabad, Pakistan<br>
+    Call / WhatsApp: <a href="tel:+923302517177" style="color:#fff">+92 330 2517177</a> · Email: haaditraders26@gmail.com<br>
+    Excavators · Wheel Loaders · Bulldozers · Dump Trucks · Cranes · Road Rollers
+  </div>
+</footer>
+
+<!-- Sticky mobile Call + WhatsApp bar -->
+<div class="bottom-bar">
+  <a class="btn btn-blue" href="tel:+923302517177">Call Now</a>
+  <a class="btn btn-wa" href="https://wa.me/923302517177?text=Assalamualaikum%2C%20I%20want%20to%20enquire%20about%20a%20machine%20from%20Haadi%20Traders%20Machinery%20Division." target="_blank" rel="noopener">WhatsApp</a>
+</div>
+
+<!-- Machine detail -->
+<div class="modal" id="detailModal"><div class="sheet">
+  <button class="close" onclick="closeModal('detailModal')">×</button>
+  <div id="detailContent"></div>
+</div></div>
+
+<!-- Login -->
+<div class="modal" id="loginModal"><div class="sheet" style="max-width:420px">
+  <button class="close" onclick="closeModal('loginModal')">×</button>
+  <h2>Login</h2><p class="meta">Admin / Haad only — manage machinery listings.</p>
+  <form id="loginForm">
+    <label>Username</label><input id="loginUser" autocomplete="username" required>
+    <label>Password</label><input id="loginPass" type="password" autocomplete="current-password" required>
+    <div class="error" id="loginError"></div>
+    <button class="btn btn-blue" style="width:100%;margin-top:16px" type="submit">Login</button>
+  </form>
+</div></div>
+
+<!-- Add/Edit machine -->
+<div class="modal" id="machineModal"><div class="sheet">
+  <button class="close" onclick="closeModal('machineModal')">×</button>
+  <h2 id="machineFormTitle">Add Machine</h2>
+  <form id="machineForm">
+    <input type="hidden" id="f-id">
+    <label>Title *</label><input id="f-title" required placeholder="e.g. 20-ton hydraulic excavator, ready to work">
+    <div class="row">
+      <div><label>Brand *</label><input id="f-brand" required placeholder="CAT / Komatsu / Hitachi…"></div>
+      <div><label>Model *</label><input id="f-model" required placeholder="320 / WA380…"></div>
+    </div>
+    <div class="row">
+      <div><label>Type</label><select id="f-category">
+        <option>Excavator</option><option>Wheel Loader</option><option>Bulldozer</option><option>Dump Truck</option>
+        <option>Crane</option><option>Road Roller</option><option>Grader</option><option>Forklift</option>
+        <option>Generator</option><option>Truck</option><option>Other</option>
+      </select></div>
+      <div><label>Status</label><select id="f-status">
+        <option value="available">Available</option><option value="reserved">Reserved</option>
+        <option value="sold">Sold</option><option value="draft">Draft (hidden)</option>
+      </select></div>
+    </div>
+    <div class="row">
+      <div><label>Year</label><input id="f-year" type="number" placeholder="2018"></div>
+      <div><label>Hours</label><input id="f-hours" type="number" placeholder="8200"></div>
+    </div>
+    <div class="row">
+      <div><label>Condition</label><select id="f-condition"><option>Excellent</option><option>Good</option><option>Fair</option><option>Needs work</option></select></div>
+      <div><label>Location</label><input id="f-location" placeholder="Islamabad"></div>
+    </div>
+    <div class="row">
+      <div><label>Price (PKR)</label><input id="f-price" type="number" placeholder="18500000"></div>
+      <div><label class="check"><input type="checkbox" id="f-showPrice" checked> Show price publicly</label></div>
+    </div>
+    <label>Description</label><textarea id="f-description"></textarea>
+    <label>Specifications (one per line)</label><textarea id="f-specs"></textarea>
+    <label class="check"><input type="checkbox" id="f-featured"> Featured (show first)</label>
+    <label class="check"><input type="checkbox" id="f-isSample"> Sample listing</label>
+    <div class="error" id="machineError"></div>
+    <button class="btn btn-blue" style="width:100%;margin-top:16px" type="submit">Save Machine</button>
+  </form>
+  <div id="mediaSection" style="display:none;margin-top:22px">
+    <h3>Photos &amp; Videos</h3>
+    <p class="meta">Photos max 5MB each, videos max 25MB. First photo becomes the cover.</p>
+    <input type="file" id="mediaFile" accept="image/*,video/*" multiple style="margin-top:10px">
+    <button class="btn btn-yellow btn-sm" onclick="uploadMedia()">Upload selected</button>
+    <div class="error" id="mediaError"></div>
+    <div class="media-list" id="mediaList"></div>
+  </div>
+</div></div>
+
+<!-- Change password -->
+<div class="modal" id="passwordModal"><div class="sheet" style="max-width:420px">
+  <button class="close" onclick="closeModal('passwordModal')">×</button>
+  <h2>Change my password</h2>
+  <form id="passwordForm">
+    <label>Current password</label><input id="pw-current" type="password" required>
+    <label>New password (min 8 characters)</label><input id="pw-new" type="password" required>
+    <div class="error" id="pwError"></div><div class="ok" id="pwOk">Password changed.</div>
+    <button class="btn btn-blue" style="width:100%;margin-top:16px" type="submit">Change password</button>
+  </form>
+</div></div>
+
+<!-- Admin reset -->
+<div class="modal" id="resetModal"><div class="sheet" style="max-width:420px">
+  <button class="close" onclick="closeModal('resetModal')">×</button>
+  <h2>Reset user password</h2>
+  <form id="resetForm">
+    <label>Username</label><input id="reset-user" required placeholder="Haad's username">
+    <label>New password (min 8 characters)</label><input id="reset-new" type="password" required>
+    <div class="error" id="resetError"></div><div class="ok" id="resetOk">Password reset.</div>
+    <button class="btn btn-blue" style="width:100%;margin-top:16px" type="submit">Reset password</button>
+  </form>
+</div></div>
+
+<script>
+const WA = '923302517177';
+let machines = [], user = null, editingId = null;
+const STATUS = { available: 'Available · دستیاب', reserved: 'Reserved', sold: 'Sold', draft: 'Draft' };
+const $ = id => document.getElementById(id);
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+
+function priceText(m) {
+  if (!m.showPrice || !m.pricePkr) return 'Call for price · قیمت کے لیے کال کریں';
+  const cr = m.pricePkr / 10000000;
+  return 'Rs ' + (cr >= 1 ? cr.toFixed(2).replace(/\.?0+$/, '') + ' crore' : (m.pricePkr / 100000).toFixed(1) + ' lakh');
+}
+function coverMedia(m) { return (m.media || []).find(x => x.isCover) || (m.media || [])[0]; }
+function waLink(m) {
+  const msg = encodeURIComponent(`Assalamualaikum, I want to enquire about machine ${m.code} (${m.brand} ${m.model} ${m.category}) from Haadi Traders Machinery Division. Please share price and details.`);
+  return `https://wa.me/${WA}?text=${msg}`;
+}
+async function api(path, opts = {}) {
+  const res = await fetch(path, { headers: { 'Content-Type': 'application/json' }, ...opts });
+  const data = await res.json().catch(() => ({}));
+  if (!res.ok) throw new Error(data.error || 'Request failed');
+  return data;
+}
+function openModal(id) { $(id).classList.add('open'); }
+function closeModal(id) { $(id).classList.remove('open'); }
+document.querySelectorAll('.modal').forEach(m => m.addEventListener('click', e => { if (e.target === m) m.classList.remove('open'); }));
+
+async function load() {
+  const data = await api('/api/machines');
+  machines = data.machines; user = data.user;
+  $('sampleNotice').style.display = machines.some(m => m.isSample) ? 'block' : 'none';
+  $('adminToolbar').style.display = user ? 'flex' : 'none';
+  $('resetBtn').style.display = user && user.role === 'admin' ? 'inline-flex' : 'none';
+  $('userArea').innerHTML = user
+    ? `<span style="color:#dbe6f5;font-size:14px;margin-right:8px">Logged in as <b style="color:#fff">${esc(user.displayName)}</b> (${esc(user.role)})</span><button class="btn btn-ghost btn-sm" onclick="logout()">Logout</button>`
+    : `<button class="btn btn-ghost btn-sm" onclick="openModal('loginModal')">Admin Login</button>`;
+  const cats = [...new Set(machines.map(m => m.category))], brands = [...new Set(machines.map(m => m.brand))];
+  const keepCat = $('cat').value, keepBrand = $('brand').value;
+  $('cat').innerHTML = '<option value="">All types</option>' + cats.map(c => `<option>${esc(c)}</option>`).join('');
+  $('brand').innerHTML = '<option value="">All brands</option>' + brands.map(b => `<option>${esc(b)}</option>`).join('');
+  $('cat').value = keepCat; $('brand').value = keepBrand;
+  $('chips').innerHTML = ['All Machines', ...cats].map(c => {
+    const val = c === 'All Machines' ? '' : c;
+    return `<button class="chip ${keepCat === val ? 'active' : ''}" onclick="setCategory('${esc(val).replace(/'/g, "\\'")}')">${esc(c)}</button>`;
+  }).join('');
+  render();
+}
+function setCategory(val) {
+  $('cat').value = val;
+  document.querySelectorAll('.chip').forEach(ch => ch.classList.toggle('active', (ch.textContent === 'All Machines' ? '' : ch.textContent) === val));
+  render();
+}
+
+function render() {
+  const needle = $('q').value.trim().toLowerCase();
+  const [pMin, pMax] = $('price').value ? $('price').value.split('-').map(Number) : [0, Infinity];
+  const list = machines.filter(m =>
+    (!$('cat').value || m.category === $('cat').value) &&
+    (!$('brand').value || m.brand === $('brand').value) &&
+    (!$('st').value || m.status === $('st').value) &&
+    (!m.pricePkr || (m.pricePkr >= pMin && m.pricePkr <= pMax)) &&
+    (!needle || (m.title + ' ' + m.brand + ' ' + m.model + ' ' + m.category + ' ' + m.code).toLowerCase().includes(needle)));
+  $('grid').innerHTML = list.length ? list.map(m => {
+    const cover = coverMedia(m);
+    const thumb = cover
+      ? (cover.kind === 'video' ? `<video src="/media/${cover.id}" muted preload="metadata"></video>` : `<img src="/media/${cover.id}" alt="${esc(m.title)}" loading="lazy" decoding="async">`)
+      : `<div class="type">${esc(m.category.toUpperCase())}</div><div class="model">${esc(m.brand)} ${esc(m.model)}${m.year ? ' · ' + m.year : ''}</div>`;
+    return `<article class="card" onclick="openDetail(${m.id})">
+      <div class="thumb">${m.isSample ? '<span class="badge">SAMPLE · نمونہ</span>' : ''}<span class="status ${m.status}">${STATUS[m.status]}</span>${thumb}</div>
+      <div class="body"><h2>${esc(m.title)}</h2>
+      <div class="meta">${esc(m.brand)} ${esc(m.model)}${m.year ? ' · ' + m.year : ''}${m.hours ? ' · ' + Number(m.hours).toLocaleString() + ' hrs' : ''}<br>Condition: ${esc(m.condition)} · ${esc(m.location)}</div>
+      <div class="price">${priceText(m)}</div>
+      <div class="code">Machine code: ${esc(m.code)}${user ? ' · Enquiries: ' + (m.enquiryCount || 0) : ''}</div>
+      <a class="btn btn-wa" href="${waLink(m)}" target="_blank" rel="noopener" onclick="event.stopPropagation();logEnquiry(${m.id})">Enquire on WhatsApp</a>
+      ${user ? `<div style="display:flex;gap:8px;margin-top:8px">
+        <button class="btn btn-blue btn-sm" style="flex:1" onclick="event.stopPropagation();openMachineForm(${m.id})">Edit</button>
+        <button class="btn btn-sm" style="flex:1" onclick="event.stopPropagation();quickStatus(${m.id},'${m.status === 'sold' ? 'available' : 'sold'}')">${m.status === 'sold' ? 'Mark available' : 'Mark sold'}</button>
+        <button class="btn btn-red btn-sm" style="flex:1" onclick="event.stopPropagation();deleteMachine(${m.id})">Delete</button></div>` : ''}
+      </div></article>`;
+  }).join('') : '<div class="empty">No machines match your search. WhatsApp us your requirement.</div>';
+}
+['q', 'cat', 'brand', 'st', 'price'].forEach(id => $(id).addEventListener('input', render));
+
+function openDetail(id) {
+  const m = machines.find(x => x.id === id);
+  if (!m) return;
+  const gallery = (m.media || []).length
+    ? `<div class="gallery">${m.media.map(x => x.kind === 'video'
+        ? `<video src="/media/${x.id}" controls preload="metadata"></video>`
+        : `<img src="/media/${x.id}" alt="${esc(m.title)}" loading="lazy" decoding="async">`).join('')}</div>` : '';
+  $('detailContent').innerHTML = `
+    ${m.isSample ? '<span class="badge" style="position:static">SAMPLE · نمونہ</span>' : ''}
+    <h2 style="margin-top:8px">${esc(m.title)}</h2>
+    <div class="price">${priceText(m)}</div>
+    <div class="code">Machine code: ${esc(m.code)} · ${STATUS[m.status]}</div>
+    ${gallery}
+    <div class="facts">
+      <div><b>Brand / Model:</b> ${esc(m.brand)} ${esc(m.model)}</div>
+      <div><b>Type:</b> ${esc(m.category)}</div>
+      <div><b>Year:</b> ${m.year || '—'}</div>
+      <div><b>Hours:</b> ${m.hours ? Number(m.hours).toLocaleString() : '—'}</div>
+      <div><b>Condition:</b> ${esc(m.condition)}</div>
+      <div><b>Location:</b> ${esc(m.location)}</div>
+    </div>
+    ${m.description ? `<p style="line-height:1.6">${esc(m.description)}</p>` : ''}
+    ${m.specs ? `<h3 style="margin:16px 0 6px">Specifications</h3><p style="white-space:pre-line;line-height:1.6">${esc(m.specs)}</p>` : ''}
+    <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:20px">
+      <a class="btn btn-wa" href="${waLink(m)}" target="_blank" rel="noopener" onclick="logEnquiry(${m.id})">Enquire on WhatsApp</a>
+      <a class="btn btn-blue" href="tel:+${WA}" onclick="logEnquiry(${m.id})">Call +92 330 2517177</a>
+    </div>`;
+  openModal('detailModal');
+}
+function logEnquiry(id) { fetch(`/api/machines/${id}/enquiry`, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: '{}' }).catch(() => {}); }
+
+// ----- auth -----
+$('loginForm').addEventListener('submit', async e => {
+  e.preventDefault();
+  try {
+    await api('/api/login', { method: 'POST', body: JSON.stringify({ username: $('loginUser').value, password: $('loginPass').value }) });
+    closeModal('loginModal'); $('loginError').style.display = 'none';
+    await load();
+  } catch (err) { $('loginError').textContent = err.message; $('loginError').style.display = 'block'; }
+});
+async function logout() { await api('/api/logout', { method: 'POST', body: '{}' }); await load(); }
+
+$('passwordForm').addEventListener('submit', async e => {
+  e.preventDefault(); $('pwError').style.display = 'none'; $('pwOk').style.display = 'none';
+  try {
+    await api('/api/change-password', { method: 'POST', body: JSON.stringify({ currentPassword: $('pw-current').value, newPassword: $('pw-new').value }) });
+    $('pwOk').style.display = 'block'; e.target.reset();
+  } catch (err) { $('pwError').textContent = err.message; $('pwError').style.display = 'block'; }
+});
+$('resetForm').addEventListener('submit', async e => {
+  e.preventDefault(); $('resetError').style.display = 'none'; $('resetOk').style.display = 'none';
+  try {
+    await api('/api/admin/reset-password', { method: 'POST', body: JSON.stringify({ username: $('reset-user').value, newPassword: $('reset-new').value }) });
+    $('resetOk').style.display = 'block'; e.target.reset();
+  } catch (err) { $('resetError').textContent = err.message; $('resetError').style.display = 'block'; }
+});
+
+// ----- machine CRUD -----
+function openMachineForm(id) {
+  editingId = id || null;
+  const m = id ? machines.find(x => x.id === id) : null;
+  $('machineFormTitle').textContent = m ? `Edit Machine (${m.code})` : 'Add Machine';
+  $('f-id').value = m ? m.id : '';
+  $('f-title').value = m?.title || ''; $('f-brand').value = m?.brand || ''; $('f-model').value = m?.model || '';
+  $('f-category').value = m?.category || 'Excavator'; $('f-status').value = m?.status || 'available';
+  $('f-year').value = m?.year || ''; $('f-hours').value = m?.hours || '';
+  $('f-condition').value = m?.condition || 'Good'; $('f-location').value = m?.location || '';
+  $('f-price').value = m?.pricePkr || ''; $('f-showPrice').checked = m ? !!m.showPrice : true;
+  $('f-description').value = m?.description || ''; $('f-specs').value = m?.specs || '';
+  $('f-featured').checked = !!m?.featured; $('f-isSample').checked = !!m?.isSample;
+  $('machineError').style.display = 'none';
+  $('mediaSection').style.display = m ? 'block' : 'none';
+  if (m) renderMediaList(m);
+  openModal('machineModal');
+}
+$('machineForm').addEventListener('submit', async e => {
+  e.preventDefault();
+  const body = {
+    title: $('f-title').value, brand: $('f-brand').value, model: $('f-model').value,
+    category: $('f-category').value, status: $('f-status').value, year: $('f-year').value,
+    hours: $('f-hours').value, condition: $('f-condition').value, location: $('f-location').value,
+    pricePkr: $('f-price').value, showPrice: $('f-showPrice').checked,
+    description: $('f-description').value, specs: $('f-specs').value,
+    featured: $('f-featured').checked, isSample: $('f-isSample').checked
+  };
+  try {
+    if (editingId) await api(`/api/machines/${editingId}`, { method: 'PUT', body: JSON.stringify(body) });
+    else {
+      const created = await api('/api/machines', { method: 'POST', body: JSON.stringify(body) });
+      editingId = created.machine.id;
+      $('machineFormTitle').textContent = `Edit Machine (${created.machine.code}) — now add photos below`;
+      $('mediaSection').style.display = 'block';
+      renderMediaList(created.machine);
+      await load(); return; // keep modal open so photos can be uploaded
+    }
+    closeModal('machineModal'); await load();
+  } catch (err) { $('machineError').textContent = err.message; $('machineError').style.display = 'block'; }
+});
+async function quickStatus(id, status) {
+  const m = machines.find(x => x.id === id);
+  await api(`/api/machines/${id}`, { method: 'PUT', body: JSON.stringify({ ...m, status }) });
+  await load();
+}
+async function deleteMachine(id) {
+  const m = machines.find(x => x.id === id);
+  if (!confirm(`Delete ${m.code} (${m.brand} ${m.model}) permanently?`)) return;
+  await api(`/api/machines/${id}`, { method: 'DELETE' });
+  await load();
+}
+async function removeSamples() {
+  if (!confirm('Remove ALL sample listings? Real listings will not be touched.')) return;
+  const r = await api('/api/machines/remove-samples', { method: 'POST', body: '{}' });
+  alert(`Removed ${r.removed} sample listing(s).`);
+  await load();
+}
+
+// ----- media -----
+function renderMediaList(m) {
+  $('mediaList').innerHTML = (m.media || []).map(x => `
+    <div class="media-item">
+      ${x.kind === 'video' ? `<video src="/media/${x.id}" muted preload="metadata"></video>` : `<img src="/media/${x.id}" loading="lazy" decoding="async">`}
+      <div class="ops">
+        <button class="btn btn-sm" style="flex:1" onclick="setCover(${x.id})">${x.isCover ? 'Cover ✓' : 'Set cover'}</button>
+        <button class="btn btn-red btn-sm" onclick="deleteMedia(${x.id})">Delete</button>
+      </div>
+    </div>`).join('') || '<p class="meta">No photos/videos yet.</p>';
+}
+function fileToBase64(file) {
+  return new Promise((resolve, reject) => {
+    const reader = new FileReader();
+    reader.onload = () => resolve(reader.result.split(',')[1]);
+    reader.onerror = reject;
+    reader.readAsDataURL(file);
+  });
+}
+async function uploadMedia() {
+  const files = [...$('mediaFile').files];
+  if (!files.length) return alert('Choose photo/video files first.');
+  $('mediaError').style.display = 'none';
+  try {
+    for (const file of files) {
+      const dataBase64 = await fileToBase64(file);
+      await api(`/api/machines/${editingId}/media`, { method: 'POST', body: JSON.stringify({ filename: file.name, mime: file.type, dataBase64 }) });
+    }
+    $('mediaFile').value = '';
+    await load();
+    renderMediaList(machines.find(x => x.id === editingId));
+  } catch (err) { $('mediaError').textContent = err.message; $('mediaError').style.display = 'block'; }
+}
+async function deleteMedia(id) {
+  if (!confirm('Delete this photo/video?')) return;
+  await api(`/api/media/${id}`, { method: 'DELETE' });
+  await load(); renderMediaList(machines.find(x => x.id === editingId));
+}
+async function setCover(id) {
+  await api(`/api/media/${id}/cover`, { method: 'POST', body: '{}' });
+  await load(); renderMediaList(machines.find(x => x.id === editingId));
+}
+
+load().catch(err => { $('grid').innerHTML = '<div class="empty">Could not load machines. Please refresh.</div>'; console.error(err); });
+</script>
+</body>
+</html>
