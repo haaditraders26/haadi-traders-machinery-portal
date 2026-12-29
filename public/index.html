@@ -224,9 +224,10 @@ body{font-size:16px;line-height:1.45}
   </form>
   <div id="mediaSection" style="display:none;margin-top:22px">
     <h3>Photos &amp; Videos</h3>
-    <p class="meta">Photos are auto-compressed on upload (fast loading, less storage). Videos max 25MB. First photo becomes the cover.</p>
+    <p class="meta">Add photos or videos of this machine. Photos are auto-compressed on upload; videos are auto-compressed to max 720p for fast loading and less storage (compression takes about as long as the video, so clips under 2 minutes work best; max 25MB after compression). First photo becomes the cover.</p>
     <input type="file" id="mediaFile" accept="image/*,video/*" multiple style="margin-top:10px">
     <button class="btn btn-yellow btn-sm" id="uploadBtn" onclick="uploadMedia()">Upload selected</button>
+    <button class="btn btn-sm" id="cancelMediaBtn" onclick="cancelMediaCompression()" style="display:none">Cancel video compression</button>
     <p class="meta" id="mediaStatus" aria-live="polite" style="display:none;margin-top:8px"></p>
     <div class="error" id="mediaError"></div>
     <div class="media-list" id="mediaList"></div>
@@ -536,6 +537,108 @@ async function compressImage(file) {
     if (bitmap && bitmap.close) bitmap.close();
   }
 }
+// Auto-compress videos in the browser before upload: re-encode in real time
+// via canvas.captureStream + MediaRecorder at max 720p, ~1.2 Mbps video
+// (~9MB per minute or less), preferring MP4 where supported, else WebM.
+// Any unsupported browser, failure, or no size gain falls back to the
+// original file; the 25MB server limit still applies to whatever uploads.
+let mediaCancelRequested = false;
+function cancelMediaCompression() { mediaCancelRequested = true; }
+function pickVideoMime() {
+  if (typeof MediaRecorder === 'undefined' || !MediaRecorder.isTypeSupported) return '';
+  const candidates = [
+    'video/mp4;codecs=avc1.640028,mp4a.40.2',
+    'video/mp4;codecs=avc1',
+    'video/mp4',
+    'video/webm;codecs=vp9,opus',
+    'video/webm;codecs=vp8,opus',
+    'video/webm'
+  ];
+  return candidates.find(c => { try { return MediaRecorder.isTypeSupported(c); } catch (e) { return false; } }) || '';
+}
+async function compressVideo(file, onProgress) {
+  if (!file.type || !file.type.startsWith('video/')) return file;
+  const mime = pickVideoMime();
+  if (!mime) return file; // MediaRecorder unsupported: original
+  const probe = document.createElement('canvas');
+  if (typeof probe.captureStream !== 'function') return file; // captureStream unsupported: original
+  const url = URL.createObjectURL(file);
+  const video = document.createElement('video');
+  video.playsInline = true; video.preload = 'auto'; video.src = url;
+  let audioCtx = null, stream = null, raf = 0, timer = 0;
+  const cleanup = () => {
+    cancelAnimationFrame(raf); clearInterval(timer);
+    try { video.pause(); } catch (e) {}
+    if (stream) stream.getTracks().forEach(t => { try { t.stop(); } catch (e) {} });
+    if (audioCtx) audioCtx.close().catch(() => {});
+    URL.revokeObjectURL(url);
+  };
+  try {
+    await new Promise((resolve, reject) => {
+      const to = setTimeout(() => reject(new Error('metadata timeout')), 20000);
+      video.onloadedmetadata = () => { clearTimeout(to); resolve(); };
+      video.onerror = () => { clearTimeout(to); reject(new Error('video load failed')); };
+    });
+    const srcW = video.videoWidth, srcH = video.videoHeight, duration = video.duration;
+    if (!srcW || !srcH || !isFinite(duration) || duration <= 0) return file;
+    // Already small/low-bitrate and within 720p: no gain, skip the real-time wait.
+    const estBitrate = file.size * 8 / duration;
+    if (file.size <= 25 * 1024 * 1024 && srcW <= 1280 && srcH <= 720 && estBitrate <= 1350000) return file;
+    const scale = Math.min(1, 1280 / srcW, 720 / srcH);
+    const canvas = document.createElement('canvas');
+    canvas.width = Math.max(2, Math.round(srcW * scale / 2) * 2);
+    canvas.height = Math.max(2, Math.round(srcH * scale / 2) * 2);
+    const ctx = canvas.getContext('2d');
+    stream = canvas.captureStream(30);
+    // Audio: route element audio into the recording only (not the speakers).
+    try {
+      const AC = window.AudioContext || window.webkitAudioContext;
+      if (AC) {
+        audioCtx = new AC();
+        const dest = audioCtx.createMediaStreamDestination();
+        audioCtx.createMediaElementSource(video).connect(dest);
+        dest.stream.getAudioTracks().forEach(t => stream.addTrack(t));
+        await audioCtx.resume();
+      }
+    } catch (e) { /* video-only recording */ }
+    const chunks = [];
+    const recorder = new MediaRecorder(stream, { mimeType: mime, videoBitsPerSecond: 1200000, audioBitsPerSecond: 64000 });
+    recorder.ondataavailable = e => { if (e.data && e.data.size) chunks.push(e.data); };
+    const stopped = new Promise(resolve => { recorder.onstop = resolve; });
+    const draw = () => {
+      ctx.drawImage(video, 0, 0, canvas.width, canvas.height);
+      if (!video.ended && !video.paused) raf = requestAnimationFrame(draw);
+    };
+    mediaCancelRequested = false;
+    recorder.start(1000);
+    await video.play();
+    draw();
+    await new Promise((resolve, reject) => {
+      const deadline = Date.now() + (duration + 60) * 1000;
+      timer = setInterval(() => {
+        if (onProgress) onProgress(Math.min(1, video.currentTime / duration), video.currentTime, duration);
+        if (mediaCancelRequested) { clearInterval(timer); reject(Object.assign(new Error('cancelled'), { cancelled: true })); }
+        else if (video.ended || video.currentTime >= duration - 0.05) { clearInterval(timer); resolve(); }
+        else if (Date.now() > deadline) { clearInterval(timer); reject(new Error('compression timeout')); }
+      }, 400);
+      video.onerror = () => { clearInterval(timer); reject(new Error('playback failed')); };
+    });
+    if (onProgress) onProgress(1, duration, duration);
+    await new Promise(r => setTimeout(r, 250)); // flush last frames
+    if (recorder.state !== 'inactive') recorder.stop();
+    await stopped;
+    const baseMime = mime.split(';')[0];
+    const blob = new Blob(chunks, { type: baseMime });
+    if (!blob.size || blob.size >= file.size) return file; // keep original if no gain
+    const ext = baseMime === 'video/mp4' ? '.mp4' : '.webm';
+    const name = (file.name || 'video').replace(/\.[^.]+$/, '') + ext;
+    try { return new File([blob], name, { type: baseMime }); }
+    catch (e) { blob.name = name; return blob; }
+  } catch (err) {
+    if (err && err.cancelled) throw err;
+    return file; // any failure: upload original
+  } finally { cleanup(); }
+}
 function setMediaStatus(text) {
   const el = $('mediaStatus');
   el.textContent = text || '';
@@ -545,31 +648,59 @@ async function uploadMedia() {
   const files = [...$('mediaFile').files];
   if (!files.length) return alert('Choose photo/video files first.');
   $('mediaError').style.display = 'none';
-  const btn = $('uploadBtn');
+  const btn = $('uploadBtn'), cancelBtn = $('cancelMediaBtn');
   btn.disabled = true;
-  let originalBytes = 0, uploadedBytes = 0;
+  const mb = n => (n / 1024 / 1024).toFixed(1) + ' MB';
+  let originalBytes = 0, uploadedBytes = 0, uploaded = 0;
+  const problems = [];
   try {
     for (let i = 0; i < files.length; i++) {
       const file = files[i];
       const isPhoto = file.type && file.type.startsWith('image/');
-      setMediaStatus(`${isPhoto ? 'Compressing' : 'Preparing'} ${i + 1} of ${files.length}: ${file.name}…`);
-      const processed = await compressImage(file);
+      const isVideo = file.type && file.type.startsWith('video/');
+      let processed;
+      try {
+        if (isVideo) {
+          cancelBtn.style.display = 'inline-block';
+          setMediaStatus(`Compressing video ${i + 1} of ${files.length}: ${file.name}… 0%`);
+          processed = await compressVideo(file, (frac, cur, dur) => {
+            setMediaStatus(`Compressing video ${i + 1} of ${files.length}: ${file.name}… ${Math.round(frac * 100)}% (${Math.round(cur)}s of ${Math.round(dur)}s)`);
+          });
+        } else {
+          setMediaStatus(`${isPhoto ? 'Compressing' : 'Preparing'} ${i + 1} of ${files.length}: ${file.name}…`);
+          processed = await compressImage(file);
+        }
+      } catch (err) {
+        if (err && err.cancelled) { problems.push(`${file.name}: video compression cancelled, file skipped.`); continue; }
+        throw err;
+      } finally { cancelBtn.style.display = 'none'; }
+      if (isVideo && processed.size > 25 * 1024 * 1024) {
+        problems.push(`${file.name} is ${mb(processed.size)} after compression (max 25MB). Please use a shorter clip (under 2 minutes works best), compress it first, or add a YouTube link in the description.`);
+        continue;
+      }
+      if (isPhoto && processed.size > 5 * 1024 * 1024) {
+        problems.push(`${file.name} is ${mb(processed.size)} after compression (max 5MB per photo).`);
+        continue;
+      }
       originalBytes += file.size; uploadedBytes += processed.size;
       setMediaStatus(`Uploading ${i + 1} of ${files.length}: ${processed.name || file.name}…`);
       const dataBase64 = await fileToBase64(processed);
       await api(`/api/machines/${editingId}/media`, { method: 'POST', body: JSON.stringify({ filename: processed.name || file.name, mime: processed.type || file.type, dataBase64 }) });
+      uploaded++;
     }
     $('mediaFile').value = '';
     await load();
     renderMediaList(machines.find(x => x.id === editingId));
-    const mb = n => (n / 1024 / 1024).toFixed(1) + ' MB';
-    setMediaStatus(uploadedBytes < originalBytes
-      ? `Uploaded ${files.length} file(s). Photos compressed ${mb(originalBytes)} → ${mb(uploadedBytes)}.`
-      : `Uploaded ${files.length} file(s).`);
+    setMediaStatus(uploaded
+      ? (uploadedBytes < originalBytes
+        ? `Uploaded ${uploaded} file(s). Compressed ${mb(originalBytes)} → ${mb(uploadedBytes)}.`
+        : `Uploaded ${uploaded} file(s).`)
+      : 'No files uploaded.');
+    if (problems.length) { $('mediaError').textContent = problems.join(' '); $('mediaError').style.display = 'block'; }
   } catch (err) {
     setMediaStatus('');
     $('mediaError').textContent = err.message; $('mediaError').style.display = 'block';
-  } finally { btn.disabled = false; }
+  } finally { btn.disabled = false; cancelBtn.style.display = 'none'; }
 }
 async function deleteMedia(id) {
   if (!confirm('Delete this photo/video?')) return;
