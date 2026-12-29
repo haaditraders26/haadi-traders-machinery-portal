@@ -224,9 +224,10 @@ body{font-size:16px;line-height:1.45}
   </form>
   <div id="mediaSection" style="display:none;margin-top:22px">
     <h3>Photos &amp; Videos</h3>
-    <p class="meta">Photos max 5MB each, videos max 25MB. First photo becomes the cover.</p>
+    <p class="meta">Photos are auto-compressed on upload (fast loading, less storage). Videos max 25MB. First photo becomes the cover.</p>
     <input type="file" id="mediaFile" accept="image/*,video/*" multiple style="margin-top:10px">
-    <button class="btn btn-yellow btn-sm" onclick="uploadMedia()">Upload selected</button>
+    <button class="btn btn-yellow btn-sm" id="uploadBtn" onclick="uploadMedia()">Upload selected</button>
+    <p class="meta" id="mediaStatus" aria-live="polite" style="display:none;margin-top:8px"></p>
     <div class="error" id="mediaError"></div>
     <div class="media-list" id="mediaList"></div>
   </div>
@@ -490,19 +491,85 @@ function fileToBase64(file) {
     reader.readAsDataURL(file);
   });
 }
+// Auto-compress photos in the browser before upload: max 1600px, JPEG ~0.82,
+// so each photo lands around 200-400KB instead of several MB. Videos and
+// GIF/SVG pass through unchanged; any failure falls back to the original file.
+async function loadBitmap(file) {
+  if (window.createImageBitmap) {
+    try { return await createImageBitmap(file, { imageOrientation: 'from-image' }); }
+    catch (e) { try { return await createImageBitmap(file); } catch (e2) { /* fall through */ } }
+  }
+  const url = URL.createObjectURL(file);
+  try {
+    const img = new Image();
+    await new Promise((resolve, reject) => { img.onload = resolve; img.onerror = reject; img.src = url; });
+    return img;
+  } finally { setTimeout(() => URL.revokeObjectURL(url), 1000); }
+}
+async function compressImage(file) {
+  if (!file.type || !file.type.startsWith('image/')) return file;
+  if (file.type === 'image/gif' || file.type === 'image/svg+xml') return file;
+  let bitmap;
+  try {
+    bitmap = await loadBitmap(file);
+    const srcW = bitmap.width || bitmap.naturalWidth, srcH = bitmap.height || bitmap.naturalHeight;
+    if (!srcW || !srcH) return file;
+    const scale = Math.min(1, 1600 / Math.max(srcW, srcH));
+    const canvas = document.createElement('canvas');
+    canvas.width = Math.max(1, Math.round(srcW * scale));
+    canvas.height = Math.max(1, Math.round(srcH * scale));
+    const ctx = canvas.getContext('2d');
+    ctx.fillStyle = '#ffffff'; ctx.fillRect(0, 0, canvas.width, canvas.height);
+    ctx.drawImage(bitmap, 0, 0, canvas.width, canvas.height);
+    let blob = null;
+    for (const quality of [0.82, 0.72, 0.62]) {
+      blob = await new Promise(resolve => canvas.toBlob(resolve, 'image/jpeg', quality));
+      if (!blob || blob.size <= 450 * 1024) break;
+    }
+    if (!blob || blob.size >= file.size) return file; // keep original if no gain
+    const name = (file.name || 'photo').replace(/\.[^.]+$/, '') + '.jpg';
+    try { return new File([blob], name, { type: 'image/jpeg' }); }
+    catch (e) { blob.name = name; return blob; }
+  } catch (e) {
+    return file;
+  } finally {
+    if (bitmap && bitmap.close) bitmap.close();
+  }
+}
+function setMediaStatus(text) {
+  const el = $('mediaStatus');
+  el.textContent = text || '';
+  el.style.display = text ? 'block' : 'none';
+}
 async function uploadMedia() {
   const files = [...$('mediaFile').files];
   if (!files.length) return alert('Choose photo/video files first.');
   $('mediaError').style.display = 'none';
+  const btn = $('uploadBtn');
+  btn.disabled = true;
+  let originalBytes = 0, uploadedBytes = 0;
   try {
-    for (const file of files) {
-      const dataBase64 = await fileToBase64(file);
-      await api(`/api/machines/${editingId}/media`, { method: 'POST', body: JSON.stringify({ filename: file.name, mime: file.type, dataBase64 }) });
+    for (let i = 0; i < files.length; i++) {
+      const file = files[i];
+      const isPhoto = file.type && file.type.startsWith('image/');
+      setMediaStatus(`${isPhoto ? 'Compressing' : 'Preparing'} ${i + 1} of ${files.length}: ${file.name}…`);
+      const processed = await compressImage(file);
+      originalBytes += file.size; uploadedBytes += processed.size;
+      setMediaStatus(`Uploading ${i + 1} of ${files.length}: ${processed.name || file.name}…`);
+      const dataBase64 = await fileToBase64(processed);
+      await api(`/api/machines/${editingId}/media`, { method: 'POST', body: JSON.stringify({ filename: processed.name || file.name, mime: processed.type || file.type, dataBase64 }) });
     }
     $('mediaFile').value = '';
     await load();
     renderMediaList(machines.find(x => x.id === editingId));
-  } catch (err) { $('mediaError').textContent = err.message; $('mediaError').style.display = 'block'; }
+    const mb = n => (n / 1024 / 1024).toFixed(1) + ' MB';
+    setMediaStatus(uploadedBytes < originalBytes
+      ? `Uploaded ${files.length} file(s). Photos compressed ${mb(originalBytes)} → ${mb(uploadedBytes)}.`
+      : `Uploaded ${files.length} file(s).`);
+  } catch (err) {
+    setMediaStatus('');
+    $('mediaError').textContent = err.message; $('mediaError').style.display = 'block';
+  } finally { btn.disabled = false; }
 }
 async function deleteMedia(id) {
   if (!confirm('Delete this photo/video?')) return;
