@@ -118,7 +118,7 @@ body{font-size:16px;line-height:1.45}
   </div>
 </header>
 
-<div style="padding:0 16px"><div class="notice" id="sampleNotice" style="display:none"><b>Note:</b> Listings marked <b>SAMPLE · نمونہ</b> are demo listings for review only — not real machines for sale. Real machinery with photos and videos will be added soon.</div></div>
+<div style="padding:0 16px"><div class="notice" id="sampleNotice" style="display:none"><b>Note:</b> Listings marked <b>SAMPLE · نمونہ</b> are demo listings for review only — not real machines for sale, and their photos are illustrative sample photos. Real machinery with photos and videos will be added soon.</div></div>
 
 <main class="wrap">
   <div class="toolbar" id="adminToolbar" style="display:none">
@@ -269,6 +269,17 @@ function priceText(m) {
   return 'Rs ' + (cr >= 1 ? cr.toFixed(2).replace(/\.?0+$/, '') + ' crore' : (m.pricePkr / 100000).toFixed(1) + ' lakh');
 }
 function coverMedia(m) { return (m.media || []).find(x => x.isCover) || (m.media || [])[0]; }
+// Illustrative sample photos by category, shown only when a listing has no
+// uploaded media yet. Uploaded photos/videos always take precedence.
+const SAMPLE_PHOTOS = {
+  'Excavator': '/images/excavator.jpg',
+  'Wheel Loader': '/images/wheel-loader.jpg',
+  'Bulldozer': '/images/bulldozer.jpg',
+  'Dump Truck': '/images/dump-truck.jpg',
+  'Crane': '/images/crane.jpg',
+  'Road Roller': '/images/road-roller.jpg'
+};
+function samplePhoto(m) { return SAMPLE_PHOTOS[m.category] || null; }
 function waLink(m) {
   const msg = encodeURIComponent(`Assalamualaikum, I want to enquire about machine ${m.code} (${m.brand} ${m.model} ${m.category}) from Haadi Traders Machinery Division. Please share price and details.`);
   return `https://wa.me/${WA}?text=${msg}`;
@@ -320,9 +331,12 @@ function render() {
     (!needle || (m.title + ' ' + m.brand + ' ' + m.model + ' ' + m.category + ' ' + m.code).toLowerCase().includes(needle)));
   $('grid').innerHTML = list.length ? list.map(m => {
     const cover = coverMedia(m);
+    const sample = !cover && samplePhoto(m);
     const thumb = cover
       ? (cover.kind === 'video' ? `<video src="/media/${cover.id}" muted preload="metadata"></video>` : `<img src="/media/${cover.id}" alt="${esc(m.title)}" loading="lazy" decoding="async">`)
-      : `<div class="type">${esc(m.category.toUpperCase())}</div><div class="model">${esc(m.brand)} ${esc(m.model)}${m.year ? ' · ' + m.year : ''}</div>`;
+      : sample
+        ? `<img src="${sample}" alt="${esc(m.category)} sample photo" loading="lazy" decoding="async">`
+        : `<div class="type">${esc(m.category.toUpperCase())}</div><div class="model">${esc(m.brand)} ${esc(m.model)}${m.year ? ' · ' + m.year : ''}</div>`;
     return `<article class="card" onclick="openDetail(${m.id})">
       <div class="thumb">${m.isSample ? '<span class="badge">SAMPLE · نمونہ</span>' : ''}<span class="status ${m.status}">${STATUS[m.status]}</span>${thumb}</div>
       <div class="body"><h2>${esc(m.title)}</h2>
@@ -345,7 +359,9 @@ function openDetail(id) {
   const gallery = (m.media || []).length
     ? `<div class="gallery">${m.media.map(x => x.kind === 'video'
         ? `<video src="/media/${x.id}" controls preload="metadata"></video>`
-        : `<img src="/media/${x.id}" alt="${esc(m.title)}" loading="lazy" decoding="async">`).join('')}</div>` : '';
+        : `<img src="/media/${x.id}" alt="${esc(m.title)}" loading="lazy" decoding="async">`).join('')}</div>`
+    : samplePhoto(m)
+      ? `<div class="gallery"><img src="${samplePhoto(m)}" alt="${esc(m.category)} sample photo" loading="lazy" decoding="async"></div>` : '';
   $('detailContent').innerHTML = `
     ${m.isSample ? '<span class="badge" style="position:static">SAMPLE · نمونہ</span>' : ''}
     <h2 style="margin-top:8px">${esc(m.title)}</h2>
