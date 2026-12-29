@@ -1,0 +1,1 @@
+{"dependencies":{"express":"^4.19.2","pg":"^8.12.0"},"description":"Haadi Traders Machinery Division portal — public listings with admin/Haad login. Deployable free on Render + Neon Postgres.","engines":{"node":">=18"},"main":"server.js","name":"haadi-traders-machinery-portal","scripts":{"start":"node server.js"},"version":"1.0.0"}
